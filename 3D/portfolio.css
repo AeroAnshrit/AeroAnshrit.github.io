@@ -87,3 +87,14 @@ body:has(.modal-overlay.open) {overflow:hidden}
 .research-copy ol {padding-left:1.4rem}
 .research-copy li,.research-copy p {margin-bottom:.7em}
 @media(max-width:680px){.cad-grid {grid-template-columns:1fr}}
+.injector-feature {display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.injector-feature h2 {font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.12;letter-spacing:-.035em;margin:12px 0 18px}
+.injector-feature p,.injector-feature li {color:#415762;line-height:1.65}
+.injector-feature ol {list-style:decimal-leading-zero;padding:0 24px 0 55px;background:#edf2f3;border-radius:10px}
+.injector-feature li {padding:18px 0 18px 6px}
+.injector-feature li+li {border-top:1px solid #cbd8db}
+.injector-feature li::marker {font:600 14px Consolas,monospace;color:var(--accent)}
+.injector-feature strong {display:block;color:var(--ink)}
+.injector-feature button,.injector-link {border:none;background:transparent;padding:12px 0;color:var(--accent);font:600 1rem "Segoe UI",sans-serif;cursor:pointer}
+.injector-feature button:hover,.injector-link:hover {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.injector-feature {grid-template-columns:1fr;gap:12px}}
