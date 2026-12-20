@@ -849,7 +849,7 @@
           </div>
           <div class="card-center">
             <div class="card-org">CMB (cmb-space.com)</div>
-            <div class="card-role">Founder — Space Portal</div>
+            <div class="card-role">Founder &amp; Solo Developer</div>
           </div>
           <div class="card-right">
             2025-Present<br/>India
@@ -1104,11 +1104,27 @@
     <!-- 7. CORE MODULES -->
     <section id="software" class="section-wrap" aria-labelledby="software-title">
       <h2 id="software-title" class="section-title">Software &amp; games</h2>
+      <div class="repo-grid" style="margin-bottom:18px">
+        <article id="simcraft">
+          <span class="eyebrow">Rust / OpenFOAM / MIT license</span>
+          <h3>SimCraft</h3>
+          <p>I built an open-source CFD workbench for Windows to speed up the setup of flow studies I would normally run in ANSYS Fluent. SimCraft uses OpenFOAM to solve the flow and ParaView to inspect the results. The public examples cover pipe flow and startup Couette flow.</p>
+          <p><strong>Injector case study.</strong> In my injector test, I used the volume of fluid (VOF) method with the k–ω SST turbulence model. My simulation differed from the experimental data by about 8%.</p>
+          <div aria-label="SimCraft links"><a href="https://github.com/AeroAnshrit/SimCraft" target="_blank" rel="noopener">Source code and setup ↗</a></div>
+        </article>
+        <article id="cmb-space">
+          <span class="eyebrow">React / TypeScript / Supabase / Vercel</span>
+          <h3>CMB Space</h3>
+          <p>I built and launched CMB Space on my own. I developed the React and TypeScript app, integrated Google OAuth with Supabase Auth and deployed the production site on Vercel at cmb-space.com.</p>
+          <p>I also set up Google Analytics and Search Console to track how visitors find the site and whether they return.</p>
+          <div aria-label="CMB Space links"><a href="https://www.cmb-space.com/" target="_blank" rel="noopener">Visit CMB Space ↗</a></div>
+        </article>
+      </div>
       <div class="repo-grid">
         <article>
           <span class="eyebrow">React / TypeScript</span>
           <h3>CMB Quiz Hub</h3>
-          <p>Practice past ISRO, GATE and ESE questions by engineering branch, exam and year.</p>
+          <p>I built a searchable question bank with interactive quizzes and progress tracking for engineering students.</p>
           <div aria-label="CMB Quiz Hub links"><a href="https://github.com/AeroAnshrit/cmb-quiz-hub-v2" target="_blank" rel="noopener">GitHub v2 ↗</a><a href="https://github.com/AeroAnshrit/CMB-quiz-hub" target="_blank" rel="noopener">Original version ↗</a></div>
         </article>
         <article>
@@ -1167,7 +1183,7 @@
             <p>I’m an aerospace engineer based in Pune. At ThrustWorks Dynetics, I design liquid rocket injectors and compare simulation results with cold-flow tests.</p>
             <p>At ISRO’s Liquid Propulsion Systems Centre, I studied how a satellite injector behaves at different throttle settings. At DRDO’s CVRDE, I investigated how cold conditions affect aircraft filter warnings. <a href="#research">Read both studies</a>.</p>
             <p>I earned a first-class B.Tech in Aerospace Engineering from Hindustan Institute of Technology and Science, with a CGPA of 8.11/10.</p>
-            <p>I also founded <a href="https://www.cmb-space.com/">CMB Space</a> and built CMB Quiz Hub for engineering students. My <a href="#software">software projects</a> range from a voice companion to a chess trainer and browser games.</p>
+            <p>I built <a href="#simcraft">SimCraft</a>, an open-source CFD workbench, and took <a href="#cmb-space">CMB Space</a> from development to production on my own, including Google sign-in and deployment on Vercel.</p>
           </div>
 
           <div class="about-profile-card">
@@ -1455,7 +1471,7 @@
             <li><strong>DRDO (CVRDE, Avadi)</strong> — Compared thermal locks and temperature compensation for aircraft filter indicators.</li>
             <li><strong>Vaayusastra Aerospace:</strong> UAV Design Intern — Quadcopter CAD &amp; Carbon Fiber/Balsa Composites.</li>
           </ul>
-          <p style="margin-top:0.8rem;"><strong>Key Projects &amp; Platforms:</strong> <a href="https://www.cmb-space.com/" target="_blank" style="color:#2563eb; font-weight:700;">CMB Space Portal (cmb-space.com)</a>, Satellite Rotary Base System (0.655 kg, FoS &gt; 3.5 @ 50g), KNDX &amp; KNSU Solid Rocket Motors (200 N @ 500 psi).</p>
+          <p style="margin-top:0.8rem;"><strong>Key Projects &amp; Platforms:</strong> <a href="https://github.com/AeroAnshrit/SimCraft" target="_blank" rel="noopener">SimCraft</a> (open-source Rust and OpenFOAM workbench), <a href="https://www.cmb-space.com/" target="_blank" style="color:#2563eb; font-weight:700;">CMB Space</a> (solo development, Google OAuth and Vercel deployment), Satellite Rotary Base System (0.655 kg, FoS &gt; 3.5 @ 50g), KNDX &amp; KNSU Solid Rocket Motors (200 N @ 500 psi).</p>
         `
       }
     };
