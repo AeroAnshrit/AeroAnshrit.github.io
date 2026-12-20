@@ -941,7 +941,7 @@
       </div>
       <div class="project-grid">
         <button type="button" class="project-tile" onclick="openInfoModal('kp_pintle')">
-          <span aria-hidden="true" class="project-art satellite"></span>
+          <span aria-hidden="true" class="project-art pintle-cover"></span>
           <span class="project-copy">
             <span class="eyebrow">ISRO · LPSC</span>
             <strong>Satellite pintle injector</strong>
@@ -949,7 +949,7 @@
           </span>
         </button>
         <button type="button" class="project-tile" id="injector-work" onclick="openInfoModal('kp_swirl')">
-          <span aria-hidden="true" class="project-art spray"></span>
+          <span aria-hidden="true" class="project-art swirl-cover"></span>
           <span class="project-copy">
             <span class="eyebrow">ThrustWorks Dynetics</span>
             <strong>Swirl and impinging injectors</strong>
@@ -957,7 +957,7 @@
           </span>
         </button>
         <button type="button" class="project-tile" onclick="openInfoModal('kp_srm')">
-          <span aria-hidden="true" class="project-art nozzle"></span>
+          <span aria-hidden="true" class="project-art motor-cover"></span>
           <span class="project-copy">
             <span class="eyebrow">Solid propulsion</span>
             <strong>Rocket motor nozzles</strong>
@@ -1594,16 +1594,14 @@
       kp_pintle: {
         title: "Key Project — 1000 N Satellite Pintle Injector (ISRO LPSC)",
         html: `
-          <figure class="model-plate"><cad-sequence role="img" aria-label="Pintle injector, Section view" data-model="pintle"></cad-sequence>
-          <figcaption class="plate-label">Pintle injector<span>Section view</span></figcaption></figure>
+          <cad-gallery data-part="pintle"></cad-gallery>
           ${pintleStudy}
         `
       },
       kp_swirl: {
         title: "Injector design, sizing software and cold-flow analysis",
         html: `
-          <figure class="model-plate"><cad-sequence role="img" aria-label="Coaxial swirl injector, 7 bar" data-model="swirl"></cad-sequence>
-          <figcaption class="plate-label">Coaxial swirl injector<span>7 bar</span></figcaption></figure>
+          <cad-gallery data-part="swirl"></cad-gallery>
 
           <div class="research-copy">
             <p class="eyebrow">ThrustWorks Dynetics · Pune · 2026–present</p>

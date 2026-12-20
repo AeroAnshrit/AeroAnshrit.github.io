@@ -79,3 +79,43 @@ class CadSequence extends HTMLElement {
   disconnectedCallback() { this.dispose?.(); }
 }
 customElements.define('cad-sequence', CadSequence);
+
+const galleryAssets = new URL('art/', document.currentScript.src);
+const galleryViews = {
+  pintle: ['Pintle injector', ['Assembly', 'Underside', 'Upper assembly']],
+  swirl: ['Coaxial swirl injector', ['Exterior', 'Outlet', 'Longitudinal section', 'Cutaway']]
+};
+
+class CadGallery extends HTMLElement {
+  connectedCallback() {
+    const part = this.dataset.part;
+    const [title, views] = galleryViews[part];
+    const link = document.createElement('a');
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const image = document.createElement('img');
+    link.append(image);
+    const nav = document.createElement('nav');
+    nav.setAttribute('aria-label', title + ' CAD views');
+    const show = index => {
+      const src = new URL(part + '-' + (index + 1) + '.png', galleryAssets);
+      image.src = src;
+      image.alt = title + ' CAD model, ' + views[index].toLowerCase();
+      link.href = src;
+      link.title = 'Open full-resolution image in a new tab';
+      Array.from(nav.children).forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === index));
+      });
+    };
+    views.forEach((label, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.onclick = () => show(i);
+      nav.append(button);
+    });
+    this.replaceChildren(link, nav);
+    show(0);
+  }
+}
+customElements.define('cad-gallery', CadGallery);

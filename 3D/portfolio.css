@@ -107,11 +107,20 @@ body:has(.modal-overlay.open) {overflow:hidden}
   border-radius:14px;font:inherit;color:inherit;text-align:left;cursor:pointer;
   box-shadow:0 3px 8px #102c4406;transition:transform .25s,box-shadow .25s
 }
-.project-art {width:100%;aspect-ratio:1.5;background:url('./art/projects.webp') no-repeat;background-size:201% 201%}
-.satellite {background-position:left top}
-.spray {background-position:right top}
-.nozzle {background-position:left bottom}
-.flow {background-position:right bottom}
+.project-art {width:100%;aspect-ratio:1.5;position:relative;overflow:hidden;background:#f3f6fa}
+.pintle-cover {background:url('./art/pintle-3.png') center 53% / 97% auto no-repeat #f3f6fa}
+.swirl-cover {background:url('./art/swirl-1.png') center / cover no-repeat}
+.motor-cover::before {
+  content:"";position:absolute;width:104%;aspect-ratio:1;top:50%;left:50%;
+  transform:translate(-50%,-50%);background:url('./motion/motor-4.webp') left top / 400% 200% no-repeat
+}
+.flow {background:url('./art/projects.webp') right bottom / 201% 201% no-repeat}
+cad-gallery {display:block;margin:0 0 24px}
+cad-gallery a {display:block;background:#f3f6fa;border-radius:10px;overflow:hidden;cursor:zoom-in}
+.modal-body-content cad-gallery img {display:block;margin:0 auto;width:100%;height:min(47vh,440px);object-fit:contain;border:0}
+cad-gallery nav {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+cad-gallery button {border:1px solid #cbd7dd;border-radius:6px;color:var(--ink);background:white;font:600 14px 'Segoe UI',sans-serif;padding:9px 13px;cursor:pointer}
+cad-gallery button[aria-pressed="true"] {border-color:#235473;background:#235473;color:white}
 .project-copy {display:grid;gap:8px;padding:20px;color:#476071;font-size:15px;line-height:1.5}
 .project-copy .eyebrow {font-size:11px;letter-spacing:.065em}
 .project-copy strong {color:var(--ink);font-size:21px;line-height:1.18;letter-spacing:-.025em}
