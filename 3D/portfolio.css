@@ -76,3 +76,14 @@ body:has(.modal-overlay.open) {overflow:hidden}
 .repo-grid a,.repo-profile a,.hero-socials a,.about-text a {font-weight:600;font-size:15px}
 .repo-grid a:hover,.repo-profile a:hover,.about-text a {text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
 @media(max-width:950px){.mast {flex-wrap:wrap}.mast nav {flex-wrap:wrap;gap:14px}}
+.research-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.research-grid article {display:flex;flex-direction:column;padding:clamp(20px,3vw,34px);background:#edf2f3;border-top:3px solid #b9501e}
+.research-grid h3 {font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.2;letter-spacing:-.025em;margin:14px 0}
+.research-grid p {color:#415762;margin-bottom:20px;line-height:1.65}
+.research-grid button {align-self:flex-start;margin-top:auto;font:600 1rem "Segoe UI",sans-serif;background:none;color:var(--accent);border:0;padding:8px 0;cursor:pointer}
+.research-grid button:hover {text-decoration:underline;text-underline-offset:4px}
+.research-copy {max-width:68ch;margin:0 auto;padding:8px 0 20px;font-size:1rem;line-height:1.7}
+.research-copy h4 {font-size:1.2rem;margin:1.2em 0 .35em;line-height:1.3;color:var(--ink)}
+.research-copy ol {padding-left:1.4rem}
+.research-copy li,.research-copy p {margin-bottom:.7em}
+@media(max-width:680px){.cad-grid {grid-template-columns:1fr}}
