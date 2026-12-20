@@ -7,7 +7,6 @@ class CadSequence extends HTMLElement {
     canvas.width = canvas.height = 800;
     this.replaceChildren(canvas);
     const ctx = canvas.getContext('2d');
-    const hero = this.closest('.hero-banner');
     const modal = this.closest('.modal-window');
     const parent = modal || window;
     const cache = new Map();
@@ -52,8 +51,7 @@ class CadSequence extends HTMLElement {
     const update = () => {
       if (!active) return;
       const rect = this.getBoundingClientRect();
-      const progress = hero ? -hero.getBoundingClientRect().top / (hero.offsetHeight * .58)
-        : modal ? modal.scrollTop / Math.max(1, Math.min(rect.height * .7, modal.scrollHeight - modal.clientHeight))
+      const progress = modal ? modal.scrollTop / Math.max(1, Math.min(rect.height * .7, modal.scrollHeight - modal.clientHeight))
         : (innerHeight - rect.top) / (innerHeight + rect.height * .35);
       goal = reduced.matches ? 25 : 19 + 44 * Math.min(1, Math.max(0, progress));
       if (reduced.matches) current = goal;

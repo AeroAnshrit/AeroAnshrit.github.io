@@ -1,7 +1,7 @@
 ﻿body { margin:0; --bg-page:#f7f8f8; --ink:#182a34; --accent:#a4471b; color:var(--ink); font-family:"Segoe UI",Arial,sans-serif }
 * { box-sizing:border-box }
 a { color:inherit; text-decoration:none }
-.hero-banner, .model-plate, .hardware {
+.model-plate, .hardware {
   background:linear-gradient(90deg,#68828d10 1px,transparent 1px) center / 48px 48px,
     linear-gradient(#68828d10 1px,transparent 1px) center / 48px 48px,
     radial-gradient(ellipse at 72% 46%,white,#edf2f3 75%);
@@ -24,7 +24,7 @@ a { color:inherit; text-decoration:none }
 .hero-actions>*:hover {background:var(--accent);color:white}
 .hero-socials svg {width:24px;height:24px}
 .hero-socials a {display:flex}
-.intro figure,.hardware figure {margin:0;min-width:0}
+.hardware figure {margin:0;min-width:0}
 cad-sequence {position:relative;display:block;aspect-ratio:1.12;overflow:hidden}
 cad-sequence:before {content:"";position:absolute;inset:6% 11%;border-radius:50%;border:1px solid #77929f42;box-shadow:0 0 0 16px #8fa9b00a,0 0 0 17px #849aa523}
 cad-sequence canvas {position:absolute;width:100%;height:auto;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 18px 12px #18334527)}
@@ -38,10 +38,8 @@ cad-sequence canvas {position:absolute;width:100%;height:auto;top:50%;left:50%;t
 .modal-header {position:sticky;top:0;background:white;z-index:2;padding:20px 0;gap:12px}
 .modal-close-btn {white-space:nowrap}
 body:has(.modal-overlay.open) {overflow:hidden}
-.key-projects-banner {background:#eaf0f2}
-.kp-cards-wrap {grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:16px}
-.kp-card,.study {box-shadow:0 4px 12px #23333d0c;border:1px solid #d7e0e3;border-radius:10px}
-.kp-card:hover,.study:hover {box-shadow:0 10px 24px #23333d1a;transform:translateY(-4px)}
+.study {box-shadow:0 4px 12px #23333d0c;border:1px solid #d7e0e3;border-radius:10px}
+.study:hover {box-shadow:0 10px 24px #23333d1a;transform:translateY(-4px)}
 .studies {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .study {text-align:left;padding:20px;cursor:pointer;font:inherit;color:inherit;background:white;transition:.25s}
 .study img {width:100%;height:200px;object-fit:contain;display:block;margin:10px auto}
@@ -58,7 +56,6 @@ body:has(.modal-overlay.open) {overflow:hidden}
   .hero-actions {margin:20px 0;gap:8px}
   .hero-actions>* {padding:12px 14px}
   .intro h1 {margin:12px 0 16px}
-  .intro figure {width:min(100%,420px);margin:auto}
   .plate-label {font-size:10px}
   .studies,.exp-grid,.cad-grid,.modules-box {grid-template-columns:1fr}
   .modal-overlay {padding:8px}
@@ -87,14 +84,45 @@ body:has(.modal-overlay.open) {overflow:hidden}
 .research-copy ol {padding-left:1.4rem}
 .research-copy li,.research-copy p {margin-bottom:.7em}
 @media(max-width:680px){.cad-grid {grid-template-columns:1fr}}
-.injector-feature {display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
-.injector-feature h2 {font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.12;letter-spacing:-.035em;margin:12px 0 18px}
-.injector-feature p,.injector-feature li {color:#415762;line-height:1.65}
-.injector-feature ol {list-style:decimal-leading-zero;padding:0 24px 0 55px;background:#edf2f3;border-radius:10px}
-.injector-feature li {padding:18px 0 18px 6px}
-.injector-feature li+li {border-top:1px solid #cbd8db}
-.injector-feature li::marker {font:600 14px Consolas,monospace;color:var(--accent)}
-.injector-feature strong {display:block;color:var(--ink)}
-.injector-feature button,.injector-link {border:none;background:transparent;padding:12px 0;color:var(--accent);font:600 1rem "Segoe UI",sans-serif;cursor:pointer}
-.injector-feature button:hover,.injector-link:hover {text-decoration:underline;text-underline-offset:4px}
-@media(max-width:760px){.injector-feature {grid-template-columns:1fr;gap:12px}}
+
+.injector-link,.project-heading button,.project-heading a {
+  font:600 15px "Segoe UI",sans-serif;color:var(--accent);background:none;border:0;cursor:pointer;padding:8px 0
+}
+.injector-link:hover,.project-heading :is(button,a):hover {text-decoration:underline;text-underline-offset:4px}
+.hero-banner {background:white}
+.hero-banner .mast {border:0}
+.launch-scene {
+  background:linear-gradient(90deg,#fafbfded, #f6f9fc99 33%, transparent 61%),
+    url('./art/ascent.webp') center 24% / cover no-repeat;
+}
+.intro {grid-template-columns:min(48%,510px);padding:clamp(44px,4.5vw,80px) 0}
+.intro p {color:#334853}
+.hero-actions button {background:#ffffff8c}
+#key-projects {width:min(1120px,90%);margin:auto;padding:clamp(36px,5vw,68px) 0 14px}
+.project-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.project-heading h2 {font-size:clamp(28px,3vw,38px);line-height:1.1;letter-spacing:-.04em}
+.project-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(238px,100%),1fr));gap:20px}
+.project-tile {
+  display:flex;flex-direction:column;overflow:hidden;border:1px solid #dbe3e8;background:white;
+  border-radius:14px;font:inherit;color:inherit;text-align:left;cursor:pointer;
+  box-shadow:0 3px 8px #102c4406;transition:transform .25s,box-shadow .25s
+}
+.project-art {width:100%;aspect-ratio:1.5;background:url('./art/projects.webp') no-repeat;background-size:201% 201%}
+.satellite {background-position:left top}
+.spray {background-position:right top}
+.nozzle {background-position:left bottom}
+.flow {background-position:right bottom}
+.project-copy {display:grid;gap:8px;padding:20px;color:#476071;font-size:15px;line-height:1.5}
+.project-copy .eyebrow {font-size:11px;letter-spacing:.065em}
+.project-copy strong {color:var(--ink);font-size:21px;line-height:1.18;letter-spacing:-.025em}
+.project-tile:hover,.project-tile:focus-visible {transform:translateY(-4px);box-shadow:0 14px 28px #193b5317}
+@media(min-width:831px) and (max-width:1129px){.project-grid:has(:nth-child(4)) {grid-template-columns:repeat(2,1fr)}}
+@media(max-width:830px){
+  .launch-scene {background:linear-gradient(#f6f9fc 0%,#f6f9fc 57%,transparent 64%),url('./art/ascent.webp') 80% bottom / auto 43% no-repeat,#f6f9fc}
+  .intro {grid-template-columns:1fr;padding:32px 0 clamp(265px,54vw,420px)}
+  .intro h1 br {display:none}
+  .intro h1 {font-size:clamp(44px,10vw,72px)}
+  .intro p {max-width:520px}
+  .project-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:575px){.project-grid {grid-template-columns:1fr}}
